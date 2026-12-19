@@ -15,7 +15,7 @@ clang -arch x86_64 -mmacosx-version-min=15.0 -O2 -Wall -Wextra -Werror -fobjc-ar
 codesign -s - -f "$lib"
 codesign --verify --strict "$lib"
 cp notproton-focus.conf "$root/plugins/"
-cp README.md "$root/"
+cp README.md LICENSE "$root/"
 archive=NotProton-Focus.zip
 rm -f "dist/$archive"
 (cd build && zip -qrX "../dist/$archive" NotProton-Focus -x '*/.DS_Store')
