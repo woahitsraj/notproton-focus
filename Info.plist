@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>com.woahitsraj.notproton.focus</string>
+<key>CFBundleName</key><string>NotProton Focus</string>
+<key>CFBundleExecutable</key><string>Focus</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+</dict></plist>
