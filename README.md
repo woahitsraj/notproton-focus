@@ -1,6 +1,6 @@
 # NotProton Focus
 
-**[Download NotProton-Focus.zip](https://github.com/woahitsraj/notproton-focus/releases/latest/download/NotProton-Focus.zip)** · [Release notes and checksum](https://github.com/woahitsraj/notproton-focus/releases/latest)
+**[Download for Mac (.dmg)](https://github.com/woahitsraj/notproton-focus/releases/latest/download/NotProton-Focus.dmg)** · [ZIP](https://github.com/woahitsraj/notproton-focus/releases/latest/download/NotProton-Focus.zip) · [Release notes and checksum](https://github.com/woahitsraj/notproton-focus/releases/latest)
 
 Bring a fullscreen or borderless Windows game to the front when Steam Big Picture stays on top. Enable it separately for each affected game. No game files or display settings need to change.
 
@@ -8,7 +8,7 @@ Requires Apple silicon, macOS 15 or later and a [NotProton](https://github.com/N
 
 ## Install
 
-1. Download and unzip **NotProton-Focus.zip**. Quit your games and fully quit Steam.
+1. Open **NotProton-Focus.dmg** or extract the ZIP. Quit your games and fully quit Steam.
 2. In Finder press **Shift-Command-G** and open `~/Library/Application Support/notproton/`.
 3. Copy the entire **focus** folder there. Leave **NotProton Focus.app** inside that folder. It runs automatically.
 4. Copy **notproton-focus.conf** from the download’s **plugins** folder into the existing **plugins** folder. Create it if missing and keep your other plugins.
@@ -27,7 +27,7 @@ Your NotProton folder should now contain these files.
 5. Reopen Steam. In **Library → game → Properties → Compatibility**, select a NotProton Rosetta runner. Under **NotProton Focus**, enable **Focus fullscreen game on launch**.
 6. Launch the game from Big Picture. A helper may appear briefly in the Dock and then close.
 
-The helper and library are ad hoc signed and have not been notarized by Apple. macOS may ask for confirmation or block the downloaded helper. Use only with games that allow plugins.
+The release helper and library are Developer ID signed and notarized by Apple. Copy the entire folder before ejecting the disk image. Use only with games that allow plugins.
 
 ## How it works
 
@@ -43,6 +43,10 @@ Clear the checkbox and restart the game to disable it. To uninstall, quit Steam 
 
 ## Build and license
 
-Run `./build.sh` with Apple Command Line Tools installed. The ZIP and SHA-256 checksum are written to `dist/`. Pushing a version tag such as `v0.1.0` publishes both files through GitHub Actions.
+Run `./build.sh` with Apple Command Line Tools installed. The ZIP and SHA-256 checksum are written to `dist/`.
 
 [GNU GPL version 3 only](LICENSE). The game process check is adapted from [Alloy Performance Toolkit](https://github.com/woahitsraj/alloy-performance-toolkit/blob/f8f6448e386f468fdf266db44d01c4a8e2627da7/Toolkit.m). NotProton Focus is an independent community plugin.
+
+## Publishing
+
+On the signing Mac, set `SIGN_ID` to your Developer ID Application identity and `NOTARY_PROFILE` to a validated notarytool Keychain profile. From a clean, published main branch, run `./scripts/release.sh VERSION` with a version such as `0.2.0`. The script signs the Mac code, submits it to Apple, attaches the ticket to the disk image and stages a GitHub draft. The tag workflow verifies the signed downloads before publication. The signing key stays on the Mac.

@@ -3,5 +3,7 @@
 <key>CFBundleIdentifier</key><string>com.woahitsraj.notproton.focus</string>
 <key>CFBundleName</key><string>NotProton Focus</string>
 <key>CFBundleExecutable</key><string>Focus</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleShortVersionString</key><string>0.1.1</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 </dict></plist>
