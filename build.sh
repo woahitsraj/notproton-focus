@@ -10,7 +10,7 @@ clang -arch arm64 -mmacosx-version-min=15.0 -O2 -Wall -Wextra -Werror -fobjc-arc
   -framework AppKit -o "$app/Contents/MacOS/Focus"
 codesign -s - -f "$app"
 codesign --verify --strict "$app"
-clang -arch x86_64 -mmacosx-version-min=15.0 -O2 -Wall -Wextra -Werror -fobjc-arc -dynamiclib Focus.m \
+clang -arch x86_64 -arch arm64 -mmacosx-version-min=15.0 -O2 -Wall -Wextra -Werror -fobjc-arc -dynamiclib Focus.m \
   -framework AppKit -framework CoreGraphics -install_name @rpath/NotProtonFocus.dylib -o "$lib"
 codesign -s - -f "$lib"
 codesign --verify --strict "$lib"

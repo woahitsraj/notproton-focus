@@ -2,6 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 tag=${1:?Pass a version tag}
+version=${tag#v}
 name=NotProton-Focus
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
@@ -15,6 +16,7 @@ ditto -x -k "dist/$name.zip" "$tmp"
 root="$tmp/NotProton-Focus"
 verify "$root/focus/NotProtonFocus.dylib"
 lipo "$root/focus/NotProtonFocus.dylib" -verify_arch x86_64
+lipo "$root/focus/NotProtonFocus.dylib" -verify_arch arm64
 cmp README.md "$root/README.md"
 cmp LICENSE "$root/LICENSE"
 cmp notproton-focus.conf "$root/plugins/notproton-focus.conf"
@@ -22,4 +24,4 @@ app="$root/focus/NotProton Focus.app"
 verify "$app"
 xcrun stapler validate "$app"
 lipo "$app/Contents/MacOS/Focus" -verify_arch arm64
-[[ "$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")" == "${tag#v}" ]]
+[[ "$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")" == "${version%%-*}" ]]

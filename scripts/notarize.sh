@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 : "${SIGN_ID:?Set SIGN_ID}" "${NOTARY_PROFILE:?Set NOTARY_PROFILE}"
 tag="v${1:?Pass a version}"
-[[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+[[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-beta\.[0-9]+)?$ ]]
 name=NotProton-Focus
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
@@ -21,8 +21,8 @@ notarize() {
 }
 sign "$root/focus/NotProtonFocus.dylib"
 app="$root/focus/NotProton Focus.app"
-plutil -replace CFBundleShortVersionString -string "$1" "$app/Contents/Info.plist"
-plutil -replace CFBundleVersion -string "$1" "$app/Contents/Info.plist"
+plutil -replace CFBundleShortVersionString -string "${1%%-*}" "$app/Contents/Info.plist"
+plutil -replace CFBundleVersion -string "${1%%-*}" "$app/Contents/Info.plist"
 sign "$app"
 ditto -c -k --norsrc --keepParent "$app" "$tmp/Focus.zip"
 notarize "$tmp/Focus.zip" "$app"

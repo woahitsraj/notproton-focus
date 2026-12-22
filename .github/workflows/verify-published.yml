@@ -26,7 +26,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-beta\.[0-9]+)?$ ]]
           commit=$(gh release view "$TAG" --json isDraft,targetCommitish --jq 'select(.isDraft == false) | .targetCommitish')
           [[ "$commit" == "$(git rev-parse HEAD)" ]]
           gh release download "$TAG" --dir dist --pattern 'NotProton-Focus.*'

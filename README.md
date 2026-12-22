@@ -4,7 +4,9 @@
 
 Bring a fullscreen or borderless Windows game to the front when Steam Big Picture stays on top. Enable it separately for each affected game. No game files or display settings need to change.
 
-Requires Apple silicon, macOS 15 or later and a [NotProton](https://github.com/NotProtonNot/NotProton) Rosetta runner. Tested with *Metaphor: ReFantazio* in Big Picture using NotProton 1.3.1 and CrossOver 26.3. Other games are untested. Native Mac games and FEX are unsupported.
+Requires Apple silicon, macOS 15 or later and a [NotProton](https://github.com/NotProtonNot/NotProton) runner. The stable download supports Rosetta. Tested with *Metaphor: ReFantazio* in Big Picture using NotProton 1.3.1 and CrossOver 26.3. Other games are untested. Native Mac games are unsupported.
+
+**[Download the experimental FEX beta](https://github.com/woahitsraj/notproton-focus/releases/tag/v0.2.0-beta.1)** for the ARM64 runner. The plugin includes an arm64 library for [NotProton’s FEX loader](https://github.com/NotProtonNot/NotProton/blob/v1.3.2/plugin-host/npload.c). A full game launch on FEX still needs testing. When updating, replace both the **focus** folder and **plugins/notproton-focus.conf**.
 
 ## Install
 
@@ -24,7 +26,7 @@ Your NotProton folder should now contain these files.
     └── notproton-focus.conf
 ```
 
-5. Reopen Steam. In **Library → game → Properties → Compatibility**, select a NotProton Rosetta runner. Under **NotProton Focus**, enable **Focus fullscreen game on launch**.
+5. Reopen Steam. In **Library → game → Properties → Compatibility**, select a NotProton Rosetta runner or, for the experimental build, a FEX runner with plugin support. Under **NotProton Focus**, enable **Focus fullscreen game on launch**.
 6. Launch the game from Big Picture. A helper may appear briefly in the Dock and then close.
 
 The release helper and library are Developer ID signed and notarized by Apple. Copy the entire folder before ejecting the disk image. Use only with games that allow plugins.
@@ -49,4 +51,4 @@ Run `./build.sh` with Apple Command Line Tools installed. The ZIP and SHA-256 ch
 
 ## Publishing
 
-On the signing Mac, set `SIGN_ID` to your Developer ID Application identity and `NOTARY_PROFILE` to a validated notarytool Keychain profile. From a clean, published main branch, run `./scripts/release.sh VERSION` with a version such as `0.2.0`. The script signs the Mac code, submits it to Apple, attaches the ticket to the disk image and stages a GitHub draft. The tag workflow verifies the signed downloads before publication. The signing key stays on the Mac.
+On the signing Mac, set `SIGN_ID` to your Developer ID Application identity and `NOTARY_PROFILE` to a validated notarytool Keychain profile. From a clean, published main branch, run `./scripts/release.sh VERSION` with a version such as `0.2.0`. The script signs the Mac code, submits it to Apple, attaches the ticket to the disk image and stages a GitHub draft. The tag workflow verifies the signed downloads before publication. Use a version like `0.2.0-beta.1` for a prerelease that keeps the stable download unchanged. The signing key stays on the Mac.
